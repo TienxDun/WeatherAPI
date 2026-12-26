@@ -1376,6 +1376,127 @@ button {
     }
 }
 
+/* Wide full-HD tuning: spread the dashboard across the canvas with even gaps on a 1920x1080 screen */
+@media (min-width: 1600px) and (min-height: 1070px) {
+    .shell {
+        max-width: 1680px;
+        padding: 22px 36px 22px;
+        gap: 18px;
+    }
+
+    .top {
+        padding: 12px 14px;
+        border-radius: 24px;
+    }
+
+    .grid {
+        gap: 18px;
+    }
+
+    .rail {
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 24px 34px 20px;
+    }
+
+    .glyph {
+        top: 22px;
+        right: 32px;
+        width: 114px;
+        height: 114px;
+    }
+
+    .temp {
+        font-size: 110px;
+    }
+
+    .cond {
+        font-size: 20px;
+    }
+
+    .metas {
+        margin-top: 12px;
+        gap: 6px 18px;
+        font-size: 13.5px;
+    }
+
+    .daylight {
+        padding-top: 22px;
+    }
+
+    .dl-head {
+        margin-bottom: 28px;
+    }
+
+    .card {
+        padding: 18px 20px;
+    }
+
+    .card-title {
+        margin-bottom: 10px;
+        font-size: 13.5px;
+    }
+
+    .theme-option {
+        height: 36px;
+        font-size: 14.5px;
+    }
+
+    .theme-option .thumb {
+        width: 32px;
+        height: 32px;
+    }
+
+    .hist button {
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .metrics {
+        gap: 18px;
+    }
+
+    .metrics h3 {
+        margin-bottom: 10px;
+        font-size: 13.5px;
+    }
+
+    .v {
+        font-size: 30px;
+    }
+
+    .scale,
+    .kvs {
+        margin-top: 12px;
+    }
+
+    .kv {
+        min-height: 32px;
+    }
+
+    .fc {
+        padding: 18px 24px 10px;
+    }
+
+    .fc-head {
+        padding: 0 10px;
+        margin-bottom: 10px;
+    }
+
+    .fhead {
+        min-height: 32px;
+    }
+
+    .frow {
+        grid-template-columns: 180px minmax(0, 1fr) 150px 100px;
+        column-gap: 24px;
+        min-height: 42px;
+        padding: 0 10px;
+    }
+}
+
 @media (max-width: 980px) {
     .grid {
         grid-template-columns: 1fr;
