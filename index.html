@@ -1,100 +1,126 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather App</title>
+    <title>Thời tiết</title>
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-    <div class="glass-container">
-        <header class="app-header">
-            <h1>🌤️ Ứng dụng Thời tiết</h1>
-        </header>
-        
-        <div class="search-section">
-            <input type="text" id="cityInput" placeholder="Nhập tên thành phố..." class="glass-input">
-            <button id="getWeatherBtn" class="liquid-btn">Lấy thời tiết</button>
-            <button id="getLocationBtn" class="liquid-btn">📍 Vị trí của tôi</button>
-        </div>
-        
-        <div class="settings-section">
-            <label class="toggle">
-                <input type="checkbox" id="unitToggle">
-                <span class="slider"></span>
-                <span class="toggle-text">°F</span>
-            </label>
-        </div>
-        
-        <!-- Initial State -->
-        <div id="welcomeState" class="welcome-state">
-            <div class="welcome-icon">🌤️</div>
-            <h2>Chào mừng bạn đến với Weather App</h2>
-            <p>Nhập tên thành phố hoặc sử dụng vị trí của bạn để bắt đầu.</p>
-        </div>
+    <div class="bg on" data-bg="dark" style="background-image:url('assets/sky-dark.webp')"></div>
+    <div class="bg" data-bg="blue" style="background-image:url('assets/sky-blue.webp')"></div>
+    <div class="bg" data-bg="pink" style="background-image:url('assets/sky-pink.webp')"></div>
+    <div class="bg" data-bg="green" style="background-image:url('assets/sky-green.webp')"></div>
 
-        <!-- Loading State -->
-        <div id="loading" class="loading" style="display: none;">Đang tải dữ liệu...</div>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <defs>
+            <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"/></symbol>
+            <symbol id="i-cloud-moon" viewBox="0 0 24 24"><path d="M13 16a3 3 0 0 1 0 6H7a5 5 0 1 1 4.9-6z"/><path d="M18.376 14.512a6 6 0 0 0 3.461-4.127c.148-.625-.659-.97-1.248-.714a4 4 0 0 1-5.259-5.26c.255-.589-.09-1.395-.716-1.248a6 6 0 0 0-4.594 5.36"/></symbol>
+            <symbol id="i-cloud-sun" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6"/></symbol>
+            <symbol id="i-cloud-rain" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></symbol>
+            <symbol id="i-cloud-snow" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 15h.01"/><path d="M8 19h.01"/><path d="M12 17h.01"/><path d="M12 21h.01"/><path d="M16 15h.01"/><path d="M16 19h.01"/></symbol>
+            <symbol id="i-cloud-lightning" viewBox="0 0 24 24"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></symbol>
+            <symbol id="i-cloud-fog" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+            <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 3v6"/><path d="M16 17a4 4 0 0 0-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/><path d="m9 6 3-3 3 3"/></symbol>
+            <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 9V3"/><path d="m15 6-3 3-3-3"/><path d="M16 17a4 4 0 0 0-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+            <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+            <symbol id="i-locate" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+            <symbol id="i-droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"/><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></symbol>
+            <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+            <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+        </defs>
+    </svg>
 
-        <!-- Results State -->
-        <div id="resultsSection" class="results-section" style="display: none;">
-            <div class="weather-main-grid">
-                <div id="weatherResult" class="weather-card"></div>
-                <div id="extraInfo" class="extra-info-grid"></div>
-            </div>
-            <div id="alertsResult" class="alerts-card"></div>
-            <div id="forecastResult" class="forecast-card"></div>
-        </div>
-        
-        <div class="sidebar-section">
-            <div class="theme-section">
-                <h4>🎨 Chọn chủ đề</h4>
-                <div class="theme-selector">
-                    <div class="theme-item">
-                        <input type="radio" id="theme-blue" name="theme" value="blue">
-                        <label for="theme-blue" class="theme-option" data-theme="blue">
-                            <span class="theme-color"></span>
-                            <span class="theme-name">Xanh biển</span>
-                            <span class="theme-check">✓</span>
-                        </label>
+    <div class="shell">
+        <header class="top glass">
+            <h1 class="brand">
+                <span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg></span>
+                Thời tiết
+            </h1>
+            <form class="find" id="searchForm" role="search" aria-label="Tìm thành phố">
+                <div class="search-wrap">
+                    <div class="search">
+                        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                        <input type="search" id="cityInput" placeholder="Tìm thành phố" autocomplete="off" spellcheck="false" role="combobox" aria-label="Tìm thành phố" aria-expanded="false" aria-controls="suggestList" aria-autocomplete="list" aria-haspopup="listbox">
+                        <button type="button" class="search-clear" id="clearCityBtn" aria-label="Xoá nội dung tìm kiếm" hidden><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+                        <button type="submit" id="getWeatherBtn" class="search-go" hidden>Tìm</button>
                     </div>
-                    
-                    <div class="theme-item">
-                        <input type="radio" id="theme-pink" name="theme" value="pink">
-                        <label for="theme-pink" class="theme-option" data-theme="pink">
-                            <span class="theme-color"></span>
-                            <span class="theme-name">Hồng đào</span>
-                            <span class="theme-check">✓</span>
-                        </label>
-                    </div>
-                    
-                    <div class="theme-item">
-                        <input type="radio" id="theme-green" name="theme" value="green">
-                        <label for="theme-green" class="theme-option" data-theme="green">
-                            <span class="theme-color"></span>
-                            <span class="theme-name">Xanh ngọc</span>
-                            <span class="theme-check">✓</span>
-                        </label>
-                    </div>
-                    
-                    <div class="theme-item">
-                        <input type="radio" id="theme-dark" name="theme" value="dark" checked>
-                        <label for="theme-dark" class="theme-option" data-theme="dark">
-                            <span class="theme-color"></span>
-                            <span class="theme-name">Tối mịn</span>
-                            <span class="theme-check">✓</span>
-                        </label>
-                    </div>
+                    <div class="suggest" id="suggestList" role="listbox" aria-label="Gợi ý địa điểm" hidden></div>
                 </div>
+                <button type="button" id="getLocationBtn" class="btn btn-ghost"><svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg>Vị trí của tôi</button>
+            </form>
+            <div class="unit" role="group" aria-label="Đơn vị nhiệt độ">
+                <button type="button" data-unit="c" aria-pressed="true">°C</button>
+                <button type="button" data-unit="f" aria-pressed="false">°F</button>
             </div>
-            <div id="history" class="history-section">
-                <h4>📚 Lịch sử tìm kiếm</h4>
-                <div class="history"></div>
-            </div>
-        </div>
+        </header>
+
+        <main class="grid">
+            <section class="hero glass" aria-label="Thời tiết hiện tại">
+                <div id="welcomeState" class="hero-state">
+                    <svg class="glyph glyph-welcome" aria-hidden="true"><use href="#i-cloud-sun"/></svg>
+                    <h2>Tra cứu thời tiết</h2>
+                    <p>Nhập tên thành phố hoặc dùng vị trí của bạn để bắt đầu.</p>
+                </div>
+                <div id="loading" class="hero-state" hidden>
+                    <span class="spinner" aria-hidden="true"></span>
+                    <p>Đang tải dữ liệu…</p>
+                </div>
+                <div id="weatherResult" class="hero-content" hidden></div>
+            </section>
+
+            <aside class="rail">
+                <section class="card glass" aria-labelledby="lb-theme">
+                    <h2 class="card-title" id="lb-theme">Chủ đề</h2>
+                    <div class="themes" role="radiogroup" aria-labelledby="lb-theme">
+                        <label class="theme-option">
+                            <input type="radio" name="theme" value="green">
+                            <span class="thumb" style="background-image:url('assets/sky-green.webp')"></span>
+                            <span class="tname">Buổi sáng</span>
+                            <svg class="chk ic" aria-hidden="true"><use href="#i-check"/></svg>
+                        </label>
+                        <label class="theme-option">
+                            <input type="radio" name="theme" value="blue">
+                            <span class="thumb" style="background-image:url('assets/sky-blue.webp')"></span>
+                            <span class="tname">Ban ngày</span>
+                            <svg class="chk ic" aria-hidden="true"><use href="#i-check"/></svg>
+                        </label>
+                        <label class="theme-option">
+                            <input type="radio" name="theme" value="pink">
+                            <span class="thumb" style="background-image:url('assets/sky-pink.webp')"></span>
+                            <span class="tname">Hoàng hôn</span>
+                            <svg class="chk ic" aria-hidden="true"><use href="#i-check"/></svg>
+                        </label>
+                        <label class="theme-option">
+                            <input type="radio" name="theme" value="dark">
+                            <span class="thumb" style="background-image:url('assets/sky-dark.webp')"></span>
+                            <span class="tname">Ban đêm</span>
+                            <svg class="chk ic" aria-hidden="true"><use href="#i-check"/></svg>
+                        </label>
+                    </div>
+                </section>
+                <section class="card hist-card glass" aria-labelledby="lb-hist">
+                    <h2 class="card-title" id="lb-hist">Lịch sử tìm kiếm</h2>
+                    <div class="hist" id="history"></div>
+                    <p class="hist-empty" id="historyEmpty">Chưa có tìm kiếm nào.</p>
+                </section>
+            </aside>
+        </main>
+
+        <section class="metrics" id="extraInfo" aria-label="Chỉ số thời tiết" hidden></section>
+        <section class="alerts glass" id="alertsResult" aria-label="Cảnh báo thời tiết" hidden></section>
+        <section class="fc glass" id="forecastResult" aria-labelledby="lb-fc" hidden></section>
     </div>
-    <div id="toast" class="toast"></div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script type="module" src="src/script.js"></script>
 </body>
 </html>
